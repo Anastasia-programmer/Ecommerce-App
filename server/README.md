@@ -84,7 +84,7 @@ All configuration is read from `server/.env`. This file is **excluded by `.gitig
 | `PORT` | API port | `3000` |
 | `MONGODB_URI` | MongoDB connection string. **Leave empty** to use the automatic in-memory MongoDB | `mongodb://127.0.0.1:27017/maktaba` |
 | `JWT_SECRET` | Secret used to sign tokens. Use a long random string | `openssl rand -hex 32` |
-| `CLIENT_ORIGIN` | Frontend origin allowed by CORS | `http://localhost:5173` |
+| `CLIENT_ORIGIN` | Browser origins allowed by CORS, comma-separated | `http://localhost:5173,http://localhost:8081` |
 | `OAUTH_CLIENT_ID` | OAuth 2.0 client ID (for Postman) | `maktaba-postman` |
 | `OAUTH_CLIENT_SECRET` | OAuth 2.0 client secret | `openssl rand -hex 16` |
 
@@ -183,6 +183,7 @@ Base URL: `http://localhost:3000/api`
 |---|---|---|---|---|
 | POST | `/auth/register` | `{ name, email, password }` | **201** `{ message, user }` | 400 missing or invalid field · 409 email already registered |
 | POST | `/auth/login` | `{ email, password }` | **200** `{ token, user }` | 400 missing field · 401 wrong credentials · 429 too many attempts |
+| GET | `/auth/me` | — (**token required**) | **200** `{ user }`: the logged-in user (used by the mobile app) | 401 no or invalid token · 404 user not found |
 | POST | `/oauth/token` | form: `grant_type=client_credentials` + client credentials | **200** `{ access_token, token_type, expires_in }` | 400 unsupported grant · 401 invalid client |
 
 ### Products

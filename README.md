@@ -14,6 +14,9 @@
 >
 > **TD-TP 4 (full-stack integration):** the React shop now uses that API for its books, for sign-in
 > (JWT) and to add, edit and delete books. See [section 9](#9-td-tp-4--full-stack-integration).
+>
+> **TD-TP 5 (mobile app):** a React Native (Expo) version of the shop, using the same API and
+> database, is in [`mobile/`](mobile/). See [mobile/README.md](mobile/README.md).
 
 ![Maktaba home page](screenshots/01-home.png)
 

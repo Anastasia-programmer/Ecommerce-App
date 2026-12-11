@@ -1,6 +1,8 @@
 import bcrypt from 'bcryptjs'
 import { Router } from 'express'
 import jwt from 'jsonwebtoken'
+import mongoose from 'mongoose'
+import { requireAuth } from '../middleware/auth.js'
 import { loginLimiter } from '../middleware/rateLimit.js'
 import User from '../models/User.js'
 
@@ -43,6 +45,14 @@ router.post('/login', loginLimiter, async (req, res) => {
 
   const token = jwt.sign({ sub: user.id, email: user.email }, process.env.JWT_SECRET, { expiresIn: '1h' })
   res.json({ token, user })
+})
+
+// GET /api/auth/me — JWT required: the profile of the logged-in user (used by the mobile app)
+router.get('/me', requireAuth, async (req, res) => {
+  // OAuth client tokens have a client ID as "sub", not a user id
+  const user = mongoose.isValidObjectId(req.auth.sub) ? await User.findById(req.auth.sub) : null
+  if (!user) return res.status(404).json({ error: 'User not found' })
+  res.json({ user })
 })
 
 export default router

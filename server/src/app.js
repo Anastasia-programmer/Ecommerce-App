@@ -8,8 +8,10 @@ import productRoutes from './routes/products.js'
 
 const app = express()
 
-// Allow the React dev server (Vite) to call the API
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }))
+// Allow the React dev server (Vite) and the Expo web preview to call the API.
+// (The mobile app itself is not a browser, so CORS does not apply to it.)
+const origins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173,http://localhost:8081').split(',')
+app.use(cors({ origin: origins }))
 app.use(express.json())
 app.use(express.urlencoded({ extended: false })) // OAuth token requests are form-encoded
 
